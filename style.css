@@ -1,0 +1,209 @@
+@import url("https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&display=swap");
+
+:root {
+  --dark-blue: hsl(217, 19%, 35%);
+  --desaturated-dark-blue: hsl(214, 17%, 51%);
+  --grayish-blue: hsl(212, 23%, 69%);
+  --light-grayish-blue: hsl(210, 46%, 95%);
+}
+
+* {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+  font-family: "Manrope", sans-serif;
+}
+
+body {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  background-color: var(--light-grayish-blue);
+  padding: 0 2rem;
+}
+.container {
+  display: flex;
+  background-color: #fff;
+  width: 100%;
+  max-width: 740px;
+  border-radius: 15px;
+}
+.content {
+  padding: 1.5rem 2rem;
+}
+.title {
+  color: var(--dark-blue);
+  width: 80%;
+  margin-bottom: 1rem;
+}
+.body {
+  font-size: 13px;
+  color: var(--desaturated-dark-blue);
+  width: 90%;
+  margin-bottom: 1rem;
+}
+.profile {
+  display: flex;
+  width: 100%;
+}
+.main-img img {
+  width: 300px;
+  height: 100%;
+  border-top-left-radius: 15px;
+  border-bottom-left-radius: 15px;
+}
+.profile-content {
+  margin-left: 1rem;
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+}
+.name {
+  color: var(--dark-blue);
+  font-weight: 700;
+  font-size: 14px;
+}
+.date {
+  color: var(--grayish-blue);
+  font-size: 13px;
+}
+.share-img {
+  background-color: var(--light-grayish-blue);
+  width: 30px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 100%;
+  position: relative;
+  cursor: pointer;
+}
+.share {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.share-img:hover {
+  background-color: var(--dark-blue);
+}
+.active-share {
+  background-color: var(--dark-blue);
+}
+.profile-img img {
+  width: 40px;
+  height: 40px;
+  border-radius: 100%;
+}
+.show-share-desktop {
+  position: absolute;
+  background-color: var(--dark-blue);
+  width: 250px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 3rem;
+  border-radius: 12px;
+  top: -85px;
+  margin: auto;
+  transform: translateY(-50%) scale(0.9);
+  opacity: 0;
+  transition: 0.3s all;
+  pointer-events: none;
+}
+.show-share-desktop::after {
+  content: "";
+  width: 23px;
+  height: 23px;
+  background-color: var(--dark-blue);
+  position: absolute;
+  top: 75%;
+  left: 50%;
+  transform: translateX(-50%) rotate(45deg);
+}
+.show-share-desktop.active {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateX(0) scale(1);
+}
+.show-share-desktop span,
+.show-share-desktop p {
+  cursor: pointer;
+}
+.show-share-desktop p {
+  color: var(--grayish-blue);
+  letter-spacing: 3px;
+  font-size: 13px;
+}
+.show-share-mobile span,
+.show-share-mobile p {
+  cursor: pointer;
+}
+.show-share-mobile p {
+  color: var(--grayish-blue);
+  letter-spacing: 3px;
+  font-size: 13px;
+}
+.show-share-mobile {
+  background-color: var(--dark-blue);
+  width: 100%;
+  display: none;
+  justify-content: space-between;
+  padding: 1rem 2rem;
+  align-items: center;
+  border-bottom-left-radius: 12px;
+  border-bottom-right-radius: 12px;
+}
+.share-img-mobile {
+  background-color: var(--light-grayish-blue);
+  width: 30px;
+  height: 30px;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  border-radius: 100%;
+  position: relative;
+  cursor: pointer;
+}
+.social {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+.hide-img-mobile {
+  background-color: var(--light-grayish-blue);
+  width: 30px;
+  height: 30px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 100%;
+  position: relative;
+  cursor: pointer;
+  display: none;
+}
+
+@media (max-width: 649px) {
+  .container {
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+  .main-img img {
+    width: 100%;
+    border-top-left-radius: 15px;
+    border-top-right-radius: 15px;
+    border-bottom-left-radius: 0;
+  }
+  .body {
+    width: 100%;
+    margin-bottom: 2rem;
+  }
+  .share-img-mobile {
+    display: flex;
+  }
+  .share-img {
+    display: none;
+  }
+}
